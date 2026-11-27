@@ -1,0 +1,803 @@
+/* =====================================================================
+   =====================================================================
+   ==                                                                 ==
+   ==                  CROMA CUT  |  ARQUIVO DE ESTILOS               ==
+   ==                                                                 ==
+   =====================================================================
+   =====================================================================
+
+   O QUE É ESTE ARQUIVO?
+   O style.css cuida só da APARÊNCIA do site: cores, tamanhos de letra,
+   espaços, posições e animações. O conteúdo (textos, vídeos, links)
+   fica no index.html.
+
+   COMO LER ESTE ARQUIVO
+   - Os cabeçalhos grandes (como este) separam as seções do site, na
+     mesma ordem em que elas aparecem na página.
+   - Todo texto dentro de uma caixa de barra-asterisco, como esta, é
+     comentário: serve só para explicar e o navegador ignora.
+   - Cada regra começa com o nome do elemento (por exemplo  .logo ) e o
+     que muda fica entre chaves { }.
+
+   UNIDADES QUE VOCÊ VAI VER
+   - rem: tamanho relativo. Aqui 1rem = 10px (veja "BASE"), então
+          1.6rem = 16px, 2.4rem = 24px.
+   - px:  pixels fixos.
+   - %:   porcentagem do espaço disponível.
+   - vw:  porcentagem da largura da tela.
+
+   ÍNDICE
+   1. CORES E FONTE (o que mais se altera)
+   2. BASE DO SITE
+   3. PEÇAS REUTILIZÁVEIS (etiquetas e botões)
+   4. MENU DO TOPO
+   5. INÍCIO (foto, nome e redes sociais)
+   6. FERRAMENTAS E HABILIDADES
+   7. VÍDEO EM DESTAQUE (vídeo de apresentação)
+   8. MEUS PROJETOS (vídeos curtos e vídeos longos)
+   9. CONTATO
+   10. RODAPÉ
+   11. TABLET E CELULAR
+   ===================================================================== */
+
+
+
+/* =====================================================================
+   ==========================  1. CORES E FONTE  =======================
+   =====================================================================
+   Para mudar a cor de TODO o site, altere só os valores abaixo.
+   O resto do arquivo usa esses nomes, por exemplo var(--roxo).
+   Cores aparecem em código hexadecimal (#a855f7). Dica: pesquise
+   "color picker" no Google para escolher e copiar o código.
+   ===================================================================== */
+
+:root{
+    --fundo:        #07020f;   /* fundo da página (quase preto) */
+    --fundo-2:      #0e0719;   /* fundo de áreas em destaque (hoje sem uso) */
+    --texto:        #ffffff;   /* cor do texto principal */
+    --texto-suave:  #bfb6cf;   /* cor dos parágrafos, um pouco mais apagada */
+    --roxo:         #a855f7;   /* COR PRINCIPAL: títulos, linhas e botões */
+    --roxo-escuro:  #7c3aed;   /* roxo mais escuro, usado ao passar o mouse */
+    --borda:        rgba(168, 85, 247, .45);   /* borda roxa transparente */
+    --borda-suave:  rgba(255, 255, 255, .10);  /* borda branca bem fraquinha */
+    --vidro:        rgba(255, 255, 255, .04);  /* fundo "de vidro" dos botões */
+    --fonte:        'Poppins', system-ui, sans-serif;  /* tipo de letra */
+}
+
+
+
+/* =====================================================================
+   ===========================  2. BASE DO SITE  =======================
+   Regras gerais que valem para a página inteira.
+   ===================================================================== */
+
+/* Zera os espaços que cada navegador coloca por conta própria,
+   para o site ficar igual em qualquer um */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;   /* faz width/height já contarem a borda e o espaço interno */
+}
+
+html{
+    scroll-behavior:smooth;            /* ao clicar no menu, a página desliza em vez de pular */
+    -webkit-text-size-adjust:100%;     /* impede o celular de aumentar o texto sozinho */
+    font-size:62.5%;                   /* 1rem = 10px (facilita as contas) */
+}
+
+body{
+    font-family:var(--fonte);
+    background:var(--fundo);
+    color:var(--texto);
+    line-height:1.6;        /* altura da linha: deixa o texto respirar */
+    overflow-x:hidden;      /* evita a página rolar para o lado */
+}
+
+a{ color:inherit; text-decoration:none; }     /* links sem sublinhado e com a cor do texto */
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }  /* botões "limpos" */
+img{ display:block; max-width:100%; }         /* imagens nunca passam da largura da tela */
+[hidden]{ display:none !important; }          /* qualquer coisa com "hidden" some */
+
+/* Quando o menu leva a uma seção, deixa 8rem de folga no topo
+   para o menu fixo não cobrir o título */
+section[id]{ scroll-margin-top:8rem; }
+
+/* Contorno roxo em volta do botão/link selecionado pelo teclado (acessibilidade) */
+a:focus-visible, button:focus-visible{
+    outline:2px solid var(--roxo);
+    outline-offset:3px;
+}
+
+/* ÍCONES: todos vêm do bloco de ícones no começo do index.html.
+   Aqui definimos o tamanho (1.25em = um pouco maior que a letra) e o traço */
+.icon{
+    width:1.25em;
+    height:1.25em;
+    flex:none;
+    fill:none;                 /* sem preenchimento: só o contorno */
+    stroke:currentColor;       /* o traço usa a mesma cor do texto ao redor */
+    stroke-width:1.8;          /* espessura do traço */
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.icon-cheio{ fill:currentColor; stroke:none; }   /* ícone preenchido (ex.: play, X) */
+
+/* LARGURA DO CONTEÚDO: nas telas grandes o conteúdo para em 120rem (1200px)
+   e fica centralizado. O padding-inline é a margem lateral (mínimo 16px). */
+.inicio, .faixa, .destaque, .trabalhos, .contato, .rodape{
+    width:min(100%, 120rem);
+    margin-inline:auto;
+    padding-inline:max(16px, 4vw);
+}
+
+
+
+/* =====================================================================
+   ================  3. PEÇAS REUTILIZÁVEIS (ETIQUETAS E BOTÕES)  ======
+   Elementos que se repetem em várias seções.
+   ===================================================================== */
+
+/* ETIQUETA: o textinho roxo em maiúsculas com um traço na frente
+   (ex.: "— TRABALHOS", "— EM DESTAQUE") */
+.etiqueta{
+    display:flex;
+    align-items:center;
+    gap:1rem;                    /* espaço entre o traço e o texto */
+    font-size:1.2rem;
+    font-weight:600;
+    letter-spacing:.16em;        /* espaço entre as letras */
+    text-transform:uppercase;    /* transforma em MAIÚSCULAS */
+    color:var(--roxo);
+}
+/* O traço roxo na frente da etiqueta (e atrás, na versão "etiqueta-centro") */
+.etiqueta::before,
+.etiqueta-centro::after{
+    content:"";
+    width:2.4rem;                /* comprimento do traço */
+    height:2px;                  /* espessura do traço */
+    background:var(--roxo);
+}
+.etiqueta-centro::after{ display:block; }
+.etiqueta:not(.etiqueta-centro)::after{ content:none; }   /* etiqueta normal: só traço na frente */
+
+/* BOTÃO COM CONTORNO ROXO ("Fale comigo", "Ver mais trabalhos", "Entre em contato") */
+.botao-contorno{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:1rem;                           /* espaço entre texto e seta */
+    padding:1.1rem 2.4rem;              /* espaço interno: cima/baixo e lados */
+    border:1.5px solid var(--roxo);
+    border-radius:999px;                /* 999px = bem arredondado (formato de pílula) */
+    font-size:1.4rem;
+    font-weight:500;
+    background:rgba(168, 85, 247, .06);
+    transition:background .25s, box-shadow .25s, transform .25s;   /* suaviza a mudança ao passar o mouse */
+}
+/* Ao passar o mouse: fundo mais roxo, brilho e sobe um pouquinho */
+.botao-contorno:hover{
+    background:rgba(168, 85, 247, .25);
+    box-shadow:0 0 24px rgba(168, 85, 247, .35);
+    transform:translateY(-2px);
+}
+/* Versão maior do botão (usada no "Entre em contato") */
+.botao-grande{
+    padding:1.6rem 4.2rem;
+    font-size:1.5rem;
+}
+
+/* Palavras que ficam em roxo dentro dos títulos (ex.: o "Cut" de "Croma Cut") */
+h1 span, h2 span, .logo span, .rodape-logo span{ color:var(--roxo); }
+
+
+
+/* =====================================================================
+   ==============================  4. MENU DO TOPO  ====================
+   A barra com o logo e os links, que acompanha a rolagem da página.
+   ===================================================================== */
+
+.topo{
+    position:fixed;              /* fixo: fica no topo mesmo rolando a página */
+    inset:0 0 auto 0;            /* cola no topo, esquerda e direita */
+    z-index:50;                  /* fica por cima de todo o resto */
+    display:flex;
+    align-items:center;
+    justify-content:space-between;   /* logo na esquerda, menu na direita */
+    padding:1.8rem max(16px, 4vw);
+    transition:background .3s, backdrop-filter .3s;
+}
+
+/* O script.js adiciona a classe "rolado" quando a página é rolada.
+   Aí o menu ganha fundo escuro com desfoque, para o texto continuar legível */
+.topo.rolado{
+    background:rgba(7, 2, 15, .82);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+}
+
+/* LOGO "CROMA CUT" */
+.logo{
+    font-size:2.2rem;            /* tamanho do logo */
+    font-weight:700;             /* 700 = negrito */
+    letter-spacing:.01em;
+}
+
+/* Conjunto de links do menu */
+.menu{
+    display:flex;
+    align-items:center;
+    gap:3.2rem;                  /* espaço entre os links */
+}
+
+/* Cada link do menu (menos o botão "Fale comigo") */
+.menu a:not(.botao-menu){
+    position:relative;
+    font-size:1.4rem;
+    padding:.6rem 0;
+    color:var(--texto);
+    transition:color .25s;
+}
+.menu a:not(.botao-menu):hover{ color:var(--roxo); }   /* fica roxo ao passar o mouse */
+
+/* Link da seção em que você está (o script.js coloca a classe "ativo") */
+.menu a.ativo{ color:var(--roxo); font-weight:500; }
+.menu a.ativo::after{            /* sublinhado roxo embaixo do link ativo */
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-.2rem;
+    height:2px;
+    background:var(--roxo);
+}
+
+/* Botão de 3 risquinhos do celular (escondido no computador) */
+.menu-botao{
+    display:none;
+    width:4.4rem;
+    height:4.4rem;
+    border-radius:1.2rem;
+    border:1px solid var(--borda-suave);
+    background:var(--vidro);
+    align-items:center;
+    justify-content:center;
+    font-size:2.2rem;
+}
+
+
+
+/* =====================================================================
+   =============================  5. INÍCIO  ===========================
+   Primeira tela: foto à esquerda, nome e redes sociais à direita.
+   ===================================================================== */
+
+.inicio{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;   /* duas colunas iguais: foto | texto */
+    align-items:center;              /* centraliza as duas na vertical */
+    gap:2rem;
+    min-height:62rem;                /* altura mínima da primeira tela */
+    padding-top:11rem;               /* espaço para o menu fixo não cobrir nada */
+    padding-bottom:5rem;
+    isolation:isolate;
+    overflow:clip;                   /* corta o fundo decorativo que passa da tela */
+}
+
+/* Fundo decorativo: brilhos e uma faixa diagonal em roxo (só enfeite) */
+.inicio::before{
+    content:"";
+    position:absolute;
+    z-index:-1;                      /* fica atrás do conteúdo */
+    inset:0 -10% 0 -10%;
+    background:
+        radial-gradient(ellipse 50% 60% at 20% 45%, rgba(124, 58, 237, .35), transparent 70%),
+        radial-gradient(ellipse 45% 50% at 85% 85%, rgba(168, 85, 247, .18), transparent 70%),
+        linear-gradient(120deg, transparent 40%, rgba(168, 85, 247, .07) 40.2%, transparent 62%);
+    pointer-events:none;             /* o enfeite não atrapalha os cliques */
+}
+
+/* Caixa da foto */
+.inicio-foto{
+    justify-self:start;
+    width:min(100%, 52rem);          /* tamanho máximo da foto: 520px */
+    margin-left:-4vw;                /* puxa a foto um pouco para a esquerda */
+}
+.inicio-foto img{
+    width:100%;
+    height:auto;
+    /* Esmaece as bordas da foto para ela se misturar com o fundo.
+       Para ver a foto inteira, apague as duas linhas "mask-image". */
+    -webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 44%, #000 55%, transparent 100%);
+            mask-image:radial-gradient(ellipse 62% 64% at 50% 44%, #000 55%, transparent 100%);
+}
+
+/* Caixa do texto (etiqueta + nome + descrição + redes) */
+.inicio-texto{ max-width:52rem; }
+
+/* TÍTULO "Croma Cut". clamp(mínimo, ideal, máximo) faz o tamanho
+   se ajustar sozinho: 48px no celular, até 80px em telas grandes */
+.inicio-texto h1{
+    font-size:clamp(4.8rem, 7.4vw, 8rem);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-.02em;           /* aproxima um pouco as letras */
+    margin:1.2rem 0 2rem;            /* espaço: cima, lados, baixo */
+}
+
+/* Frase embaixo do título */
+.inicio-descricao{
+    font-size:clamp(1.5rem, 1.7vw, 1.9rem);
+    font-weight:300;                 /* 300 = letra fininha */
+    line-height:1.55;
+    color:#e6e0f0;
+    max-width:44rem;                 /* limita a largura para a leitura ficar boa */
+}
+
+/* Os 3 quadradinhos das redes sociais */
+.redes{
+    display:flex;
+    gap:1.4rem;                      /* espaço entre os quadradinhos */
+    margin-top:3rem;
+}
+.redes a{
+    width:5rem;
+    height:5rem;
+    border-radius:1.3rem;            /* cantos arredondados */
+    border:1px solid var(--borda-suave);
+    background:var(--vidro);
+    display:grid;
+    place-items:center;              /* centraliza o ícone */
+    font-size:2.2rem;                /* tamanho do ícone */
+    transition:background .25s, border-color .25s, transform .25s;
+}
+.redes a:hover{                      /* ao passar o mouse: fica roxo e sobe */
+    background:var(--roxo-escuro);
+    border-color:var(--roxo);
+    transform:translateY(-3px);
+}
+
+
+
+/* =====================================================================
+   =======================  6. FERRAMENTAS E HABILIDADES  ==============
+   A faixa com os softwares (esquerda) e as habilidades (direita).
+   ===================================================================== */
+
+.faixa{
+    display:grid;
+    grid-template-columns:auto 1fr;      /* esquerda: só o necessário | direita: o resto */
+    align-items:center;
+    border-block:1px solid var(--borda-suave);   /* linhas fininhas em cima e embaixo */
+}
+
+.faixa-bloco{ padding-block:3.2rem; }
+.faixa-habilidades{
+    padding-left:4rem;
+    margin-left:4rem;
+    border-left:1px solid var(--borda-suave);    /* linha vertical que separa os dois lados */
+}
+
+/* Os ícones dos softwares (Premiere, After Effects, DaVinci) */
+.ferramentas{
+    display:flex;
+    align-items:center;
+    gap:4.4rem;                  /* ESPAÇO ENTRE OS SOFTWARES: aumente ou diminua aqui */
+    margin-top:2rem;
+    padding-right:2rem;
+}
+.ferramentas img,
+.ferramenta-davinci{
+    width:6.4rem;                /* tamanho de cada ícone (64px) */
+    height:6.4rem;
+    border-radius:1.4rem;
+    box-shadow:0 0 0 1px rgba(168, 85, 247, .35), 0 8px 24px rgba(0, 0, 0, .4);   /* borda roxa + sombra */
+}
+.ferramenta-davinci{ border-radius:50%; }        /* o DaVinci é redondo */
+
+/* As 4 habilidades, lado a lado */
+.habilidades{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);        /* 4 colunas iguais */
+    gap:2rem;
+    margin-top:2rem;
+}
+.habilidade{
+    display:flex;
+    flex-direction:column;       /* ícone em cima, nome embaixo */
+    align-items:center;
+    gap:1rem;
+    text-align:center;
+    font-size:1.3rem;
+    color:var(--texto-suave);
+}
+.habilidade .icon{
+    width:3.2rem;
+    height:3.2rem;
+    color:var(--roxo);
+    stroke-width:1.5;
+}
+
+
+
+/* =====================================================================
+   =====================  7. VÍDEO EM DESTAQUE (APRESENTAÇÃO)  =========
+   O vídeo de apresentação à esquerda e o texto à direita.
+   Para trocar o vídeo, mude o data-id no index.html (não aqui).
+   ===================================================================== */
+
+.destaque{
+    display:grid;
+    grid-template-columns:1.7fr 1fr;     /* vídeo ocupa mais espaço que o texto */
+    align-items:center;
+    gap:5rem;                            /* espaço entre vídeo e texto */
+    padding-block:7rem;                  /* espaço acima e abaixo da seção */
+}
+
+.destaque-video{
+    position:relative;
+    border-radius:2rem;
+}
+
+/* CANTOS ROXOS decorativos em volta do vídeo (um no canto de cima
+   à esquerda e outro no canto de baixo à direita) */
+.destaque-video::before,
+.destaque-video::after{
+    content:"";
+    position:absolute;
+    width:34%;                           /* tamanho de cada canto */
+    height:34%;
+    border:2px solid var(--roxo);
+    pointer-events:none;
+}
+.destaque-video::before{                 /* canto de cima à esquerda */
+    top:-1.4rem; left:-1.4rem;
+    border-right:0; border-bottom:0;
+    border-top-left-radius:2.6rem;
+}
+.destaque-video::after{                  /* canto de baixo à direita */
+    right:-1.4rem; bottom:-1.4rem;
+    border-left:0; border-top:0;
+    border-bottom-right-radius:2.6rem;
+}
+
+/* CAPA DO VÍDEO: o botão grande que mostra a imagem do vídeo.
+   Ao clicar, o script.js troca a capa pelo vídeo tocando */
+.video-capa{
+    position:relative;
+    display:block;
+    width:100%;
+    aspect-ratio:16 / 9;                 /* formato de vídeo deitado */
+    border-radius:2rem;
+    overflow:hidden;
+    border:1.5px solid var(--borda);
+    /* fundo roxo que aparece enquanto a capa não carrega */
+    background:
+        radial-gradient(circle at 30% 30%, rgba(168, 85, 247, .45), transparent 60%),
+        linear-gradient(135deg, #1b0d33, #07020f);
+    background-size:cover;               /* a capa preenche tudo */
+    background-position:center;
+    box-shadow:0 0 40px rgba(124, 58, 237, .25);   /* brilho roxo em volta */
+}
+.video-capa iframe{                      /* o vídeo do YouTube, depois do clique */
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+/* BOTÃO DE PLAY (círculo branco no meio da capa) */
+.video-play{
+    position:absolute;
+    left:50%; top:50%;
+    translate:-50% -50%;                 /* centraliza exatamente no meio */
+    width:8rem;                          /* tamanho do círculo (80px) */
+    height:8rem;
+    border-radius:50%;
+    background:#fff;
+    color:#14091f;                       /* cor do triângulo */
+    display:grid;
+    place-items:center;
+    font-size:3.4rem;                    /* tamanho do triângulo */
+    box-shadow:0 8px 30px rgba(0, 0, 0, .45);
+    transition:transform .25s;
+}
+.video-play .icon{ margin-left:.4rem; }  /* ajusta o triângulo para parecer centralizado */
+.video-capa:hover .video-play{ transform:scale(1.08); }   /* o play cresce ao passar o mouse */
+
+/* TEXTO ao lado do vídeo */
+.destaque-texto h2{
+    font-size:clamp(3rem, 3.6vw, 4.2rem);
+    font-weight:700;
+    line-height:1.15;
+    margin:1.4rem 0 1.8rem;
+}
+.destaque-texto > p:not(.etiqueta){
+    font-size:1.6rem;
+    font-weight:300;
+    color:var(--texto-suave);
+    margin-bottom:3rem;
+}
+
+
+
+/* =====================================================================
+   ====================  8. MEUS PROJETOS (CURTOS E LONGOS)  ===========
+   Os vídeos curtos, lado a lado, que se arrastam para o lado (carrossel),
+   e os vídeos longos do YouTube em uma grade logo abaixo.
+   ===================================================================== */
+
+.trabalhos{ padding-block:4rem 5rem; }
+
+/* Título "Alguns dos meus projetos." centralizado */
+.trabalhos-topo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    margin-bottom:3rem;
+}
+.trabalhos-topo h2{
+    font-size:clamp(3rem, 3.6vw, 4.2rem);
+    font-weight:700;
+    line-height:1.15;
+    margin-top:1rem;
+}
+
+/* Caixa que segura o carrossel e as setas */
+.carrossel{ position:relative; }
+
+/* O "TRILHO": a fileira de vídeos, que rola para o lado */
+.trilho{
+    display:flex;                        /* coloca os vídeos lado a lado */
+    gap:1.6rem;                          /* espaço entre os vídeos */
+    overflow-x:auto;                     /* permite rolar para o lado */
+    scroll-snap-type:x mandatory;        /* ao soltar, o vídeo "encaixa" no lugar */
+    scrollbar-width:none;                /* esconde a barra de rolagem */
+    padding-block:1rem;
+}
+.trilho::-webkit-scrollbar{ display:none; }   /* esconde a barra no Chrome/Safari */
+
+/* ALTURA DE CADA VÍDEO. Se sobrar espaço em branco embaixo de um reel
+   ou cortar o final, aumente ou diminua este número. */
+.trilho{ --altura-reel:66rem; }
+
+/* CARTÃO: a caixa de cada vídeo */
+.cartao{
+    flex:0 0 calc((100% - 2 * 1.6rem) / 3);   /* 3 vídeos aparecem de cada vez */
+    min-width:30rem;                           /* nunca fica mais estreito que 300px */
+    scroll-snap-align:start;
+    border-radius:1.6rem;
+    overflow:hidden;
+    border:1px solid var(--borda);
+    background:#fff;                           /* o Instagram usa fundo branco */
+    box-shadow:0 0 30px rgba(124, 58, 237, .18);   /* brilho roxo em volta */
+}
+.cartao iframe{                                /* o vídeo dentro do cartão */
+    display:block;
+    width:100%;
+    height:var(--altura-reel);
+    border:0;
+}
+
+/* SUBTÍTULO ("Vídeos curtos" e "Vídeos longos") */
+.subtitulo{
+    font-size:1.8rem;
+    font-weight:600;
+    margin-bottom:2rem;
+    color:var(--texto);
+}
+/* Traço roxo na frente do subtítulo, igual ao das etiquetas */
+.subtitulo::before{
+    content:"";
+    display:inline-block;
+    width:2.4rem;
+    height:2px;
+    margin-right:1rem;
+    vertical-align:middle;
+    background:var(--roxo);
+}
+
+/* VÍDEOS LONGOS: a área abaixo do carrossel */
+.longos{ margin-top:6rem; }
+
+/* A grade: coloca quantos vídeos couberem por linha, cada um com no
+   mínimo 32rem (320px) de largura. Dá 3 por linha no computador, 2 no
+   tablet e 1 no celular, sozinho. Para mudar o mínimo, troque o 32rem. */
+.longos-grade{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(32rem, 1fr));
+    gap:2.4rem;                              /* espaço entre os vídeos */
+}
+
+/* Cada vídeo longo */
+.video-longo{
+    border-radius:1.6rem;
+    overflow:hidden;
+    border:1px solid var(--borda);
+    background:#000;
+    box-shadow:0 0 30px rgba(124, 58, 237, .18);
+}
+.video-longo iframe{
+    display:block;
+    width:100%;
+    aspect-ratio:16 / 9;                     /* formato de vídeo deitado */
+    border:0;
+}
+
+/* SETAS do carrossel (círculos com < e >) */
+.seta{
+    position:absolute;
+    top:50%;
+    translate:0 -50%;                    /* centraliza na vertical */
+    z-index:2;
+    width:4.6rem;
+    height:4.6rem;
+    border-radius:50%;
+    border:1px solid var(--roxo);
+    background:rgba(7, 2, 15, .85);
+    display:grid;
+    place-items:center;
+    font-size:2rem;
+    transition:background .25s;
+}
+.seta:hover{ background:var(--roxo-escuro); }
+.seta-esq{ left:-2.3rem; }               /* metade da seta fica para fora do carrossel */
+.seta-dir{ right:-2.3rem; }
+
+
+
+/* =====================================================================
+   ==============================  9. CONTATO  =========================
+   O botão grande "Entre em contato", centralizado.
+   ===================================================================== */
+
+.contato{
+    display:flex;
+    justify-content:center;
+    padding-block:3rem 6rem;
+}
+
+
+
+/* =====================================================================
+   =============================  10. RODAPÉ  ==========================
+   O "CROMA CUT" com linhas dos lados e o copyright.
+   ===================================================================== */
+
+.rodape{
+    position:relative;
+    padding-block:2rem 4rem;
+    text-align:center;
+    overflow:hidden;
+}
+.rodape-marca{
+    display:flex;
+    align-items:center;
+    gap:2.4rem;                          /* espaço entre as linhas e o nome */
+}
+/* As linhas roxas dos dois lados (esmaecem nas pontas) */
+.rodape-linha{
+    flex:1;                              /* ocupam todo o espaço que sobra */
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--roxo));
+}
+.rodape-linha:last-child{                /* a da direita esmaece para o outro lado */
+    background:linear-gradient(270deg, transparent, var(--roxo));
+}
+.rodape-logo{
+    font-size:2.4rem;
+    font-weight:500;
+    letter-spacing:.02em;
+}
+.rodape-copia{                           /* "© 2026 Croma Cut..." */
+    margin-top:2rem;
+    font-size:1.2rem;
+    color:var(--texto-suave);
+}
+
+
+
+/* =====================================================================
+   ========================  11. TABLET E CELULAR  =====================
+   Ajustes para telas menores. Fica no FIM do arquivo de propósito:
+   quando duas regras mandam em algo, a que vem por último vence.
+
+   "@media (max-width: 768px)" significa: "só vale quando a tela tiver
+   768px de largura ou menos".
+   ===================================================================== */
+
+/* ---------- TABLET (até 1000px) ---------- */
+@media (max-width: 1000px){
+
+    .cartao{ flex-basis:calc((100% - 1.6rem) / 2); }   /* 2 vídeos por vez */
+    .seta-esq{ left:.6rem; }                           /* setas ficam dentro da tela */
+    .seta-dir{ right:.6rem; }
+
+    .destaque{
+        grid-template-columns:1fr;       /* vídeo e texto passam a ficar um embaixo do outro */
+        gap:4rem;
+        padding-block:5rem;
+    }
+
+    .faixa{ grid-template-columns:1fr; }               /* ferramentas em cima, habilidades embaixo */
+    .faixa-habilidades{
+        padding-left:0;
+        margin-left:0;
+        border-left:0;
+        border-top:1px solid var(--borda-suave);       /* a linha vertical vira horizontal */
+    }
+}
+
+/* ---------- CELULAR (até 768px) ---------- */
+@media (max-width: 768px){
+
+    .topo{ padding-block:1.4rem; }
+    .topo.rolado, .topo.aberto{
+        background:rgba(7, 2, 15, .95);
+    }
+
+    .menu-botao{ display:flex; }         /* aparece o botão de 3 risquinhos */
+
+    /* O menu vira uma lista que abre embaixo do topo */
+    .menu{
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        display:none;                    /* fechado por padrão */
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        padding:1rem max(16px, 4vw) 2.4rem;
+        background:rgba(7, 2, 15, .97);
+        border-bottom:1px solid var(--borda-suave);
+    }
+    .menu.aberto{ display:flex; }        /* o script.js coloca "aberto" ao tocar no botão */
+
+    .menu a:not(.botao-menu){
+        font-size:1.7rem;                /* links maiores para o dedo acertar */
+        padding:1.4rem 0;
+        border-bottom:1px solid var(--borda-suave);
+    }
+    .menu a.ativo::after{ content:none; }
+    .botao-menu{ margin-top:2rem; }
+
+    /* Início: foto em cima, texto embaixo, tudo centralizado */
+    .inicio{
+        grid-template-columns:1fr;
+        min-height:0;
+        padding-top:9rem;
+        text-align:center;
+        gap:1rem;
+    }
+    .inicio-foto{
+        justify-self:center;
+        width:min(80%, 34rem);
+        margin:0 0 -3rem;
+    }
+    .inicio-texto{ margin-inline:auto; }
+    .etiqueta-centro{ justify-content:center; }
+    .inicio-descricao{ margin-inline:auto; }
+    .redes{ justify-content:center; }
+
+    .habilidades{ grid-template-columns:repeat(2, 1fr); gap:2.6rem 1rem; }   /* 2 colunas em vez de 4 */
+
+    .destaque-texto{ text-align:center; }
+    .destaque-texto .etiqueta{ justify-content:center; }
+
+    .cartao{ flex-basis:84%; min-width:0; }   /* 1 vídeo e um pedaço do próximo */
+    .seta{ display:none; }                    /* no celular se arrasta com o dedo */
+}
+
+/* ---------- TELAS BEM PEQUENAS (até 420px) ---------- */
+@media (max-width: 420px){
+    .video-play{ width:6rem; height:6rem; font-size:2.6rem; }   /* play menor */
+    .botao-grande{ padding:1.4rem 2.6rem; }
+}
+
+/* ---------- ACESSIBILIDADE ---------- */
+/* Quem configurou o aparelho para menos movimento não vê animações */
+@media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+}

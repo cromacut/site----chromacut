@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07020f">
+    <title>Croma Cut | Editor de Vídeos</title>
+    <meta name="description" content="Croma Cut: edição audiovisual com foco em impacto, qualidade e narrativa. Veja os projetos e entre em contato.">
+
+    <!-- Fonte Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     =====================================================================
+     ==                                                                 ==
+     ==                CROMA CUT  |  PÁGINA PRINCIPAL                   ==
+     ==                                                                 ==
+     =====================================================================
+     =====================================================================
+
+     O QUE É ESTE ARQUIVO?
+     O index.html guarda o CONTEÚDO do site: textos, vídeos, links e
+     imagens. A aparência (cores, tamanhos) fica no style.css e o
+     comportamento (menu do celular, vídeo de destaque) no script.js.
+
+     COMO LER ESTE ARQUIVO
+     - Tudo que está entre as setas de comentário (como este texto)
+       serve só para explicar e não aparece no site.
+     - Os cabeçalhos grandes separam as seções, na mesma ordem em que
+       elas aparecem na página.
+     - O que está entre < > são "tags". Os textos que você vê no site ficam
+       entre uma tag que abre e outra que fecha, por exemplo:
+       <p>Seu texto aqui</p>
+
+     O QUE VOCÊ MAIS VAI QUERER MUDAR (e onde)
+     - Vídeo de apresentação ........ seção "VÍDEO EM DESTAQUE"
+     - Vídeos do carrossel ........... seção "MEUS PROJETOS"
+     - Links do WhatsApp/Instagram ... procure por "wa.me" e "instagram.com"
+     - Foto do início ................ troque o arquivo img/hero.webp
+     - Textos ........................ é só editar entre as tags
+
+     ÍNDICE
+     1. ÍCONES
+     2. MENU DO TOPO
+     3. INÍCIO
+     4. FERRAMENTAS E HABILIDADES
+     5. VÍDEO EM DESTAQUE
+     6. MEUS PROJETOS
+     7. CONTATO
+     8. RODAPÉ
+     ===================================================================== -->
+
+
+
+<!-- =====================================================================
+     ==============================  1. ÍCONES  ==========================
+     =====================================================================
+     Todos os ícones do site ficam aqui, em um só lugar, e nada aparece
+     deste bloco na tela. Para usar um ícone em outro ponto da página,
+     escreva:  <svg class="icon"><use href="#i-nome"/></svg>
+     Nomes disponíveis: i-instagram, i-x, i-whatsapp, i-arrow-up-right,
+     i-arrow-right, i-chevron-left, i-chevron-right, i-zap, i-type, i-play,
+     i-play-fill, i-waveform, i-mail, i-close, i-menu.
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.2 8.6c.4 2.4 2.6 4.8 5.3 5.8l1.4-1.4-1.9-1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.9-1-1.9z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
+    <symbol id="i-play-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-waveform" viewBox="0 0 24 24"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+
+<!-- =====================================================================
+     ============================  2. MENU DO TOPO  ======================
+     =====================================================================
+     A barra fixa com o logo e os links.
+
+     COMO MUDAR
+     - Nome do logo: troque o texto dentro de <a class="logo">.
+       O <span> deixa a palavra "CUT" em roxo.
+     - Links do menu: o href="#trabalhos" aponta para a seção que tem
+       id="trabalhos" mais abaixo. O texto entre as tags é o que aparece.
+     - Botão "Fale comigo": troque o número no endereço wa.me.
+       Formato: wa.me/55 + DDD + número, sem espaços, traços ou parênteses.
+     - O botão de 3 risquinhos só aparece no celular.
+     ===================================================================== -->
+<header class="topo" id="topo">
+    <a href="#inicio" class="logo" aria-label="Croma Cut, ir para o início">CROMA <span>CUT</span></a>
+
+    <button class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#inicio" class="ativo">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#contato">Contato</a>
+
+        <a href="https://wa.me/5594981182477" class="botao-contorno botao-menu" target="_blank" rel="noopener">
+            Fale comigo <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+        </a>
+    </nav>
+</header>
+
+
+<main>
+
+<!-- =====================================================================
+     =============================  3. INÍCIO  ===========================
+     =====================================================================
+     A primeira tela: foto à esquerda e, à direita, o nome, a frase de
+     apresentação e as redes sociais.
+
+     COMO MUDAR
+     - Foto: substitua o arquivo img/hero.webp por outro com o MESMO nome
+       (de preferência quadrado e com fundo escuro). Se trocar o nome do
+       arquivo, troque também o src="..." da tag <img> logo abaixo.
+     - "alt" na foto: descreve a imagem para quem usa leitor de tela.
+     - Nome grande: o texto dentro de <h1>. O <span> deixa a palavra em roxo.
+     - Frase: o texto dentro de <p class="inicio-descricao">.
+     - Redes sociais: veja o comentário "REDES SOCIAIS" abaixo.
+     ===================================================================== -->
+<section class="inicio" id="inicio">
+
+    <div class="inicio-foto">
+        <img src="img/hero.webp" alt="Retrato ilustrado do editor Vinicio" width="1000" height="1000">
+    </div>
+
+    <div class="inicio-texto">
+        <p class="etiqueta etiqueta-centro">Editor de vídeos</p>
+        <h1>Croma <span>Cut</span></h1>
+        <p class="inicio-descricao">
+            Edição audiovisual com foco em impacto, qualidade e narrativa.
+            Transformo ideias em vídeos que conectam.
+        </p>
+
+        <!--
+            ===== REDES SOCIAIS =====
+            Troque apenas o endereço dentro de href="...". Para tirar uma rede,
+            apague o bloco <a> inteiro dela. target="_blank" abre em outra aba.
+        -->
+        <div class="redes">
+            <a href="https://www.instagram.com/vinibra.ga/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg class="icon"><use href="#i-instagram"/></svg>
+            </a>
+            <a href="https://x.com/stacheditor" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                <svg class="icon icon-cheio"><use href="#i-x"/></svg>
+            </a>
+            <a href="https://wa.me/5594981182477" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg class="icon"><use href="#i-whatsapp"/></svg>
+            </a>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =====================================================================
+     =====================  4. FERRAMENTAS E HABILIDADES  ================
+     =====================================================================
+     A faixa com os softwares que você usa (esquerda) e as habilidades
+     (direita). Esta seção também é o destino do link "Sobre" do menu.
+
+     COMO MUDAR
+     - Software: troque o arquivo da imagem em img/ (premiere.png,
+       after.png) ou o src="..." de uma tag <img>.
+     - Espaço entre os softwares: é no style.css (procure por "gap" na
+       parte ".ferramentas").
+     - Habilidade: copie um bloco <div class="habilidade"> inteiro, cole
+       junto aos outros e troque o nome entre <span> e </span>.
+       O ícone vem de <use href="#i-..."/> (nomes na seção ÍCONES).
+       Atenção: o site foi desenhado para 4 habilidades. Com mais de 4,
+       elas passam para uma segunda linha.
+     ===================================================================== -->
+<section class="faixa" id="sobre" aria-label="Ferramentas e habilidades">
+
+    <div class="faixa-bloco">
+        <p class="etiqueta">Ferramentas</p>
+        <div class="ferramentas">
+            <img src="img/premiere.png" alt="Adobe Premiere Pro" title="Premiere Pro" width="64" height="64">
+            <img src="img/after.png" alt="Adobe After Effects" title="After Effects" width="64" height="64">
+
+            <!-- Ícone do DaVinci Resolve (desenhado em SVG) -->
+            <svg class="ferramenta-davinci" viewBox="0 0 100 100" role="img" aria-label="DaVinci Resolve">
+                <title>DaVinci Resolve</title>
+                <defs>
+                    <linearGradient id="dv-anel" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#f6c443"/>
+                        <stop offset=".5" stop-color="#e8505b"/>
+                        <stop offset="1" stop-color="#4f8cf0"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="#15101f" stroke="url(#dv-anel)" stroke-width="6"/>
+                <circle cx="50" cy="36" r="14" fill="#4f8cf0" fill-opacity=".9"/>
+                <circle cx="38" cy="58" r="14" fill="#e8505b" fill-opacity=".9"/>
+                <circle cx="62" cy="58" r="14" fill="#3fc78a" fill-opacity=".9"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="faixa-bloco faixa-habilidades">
+        <p class="etiqueta">Habilidades</p>
+        <div class="habilidades">
+            <div class="habilidade">
+                <svg class="icon"><use href="#i-zap"/></svg>
+                <span>Edição dinâmica</span>
+            </div>
+            <div class="habilidade">
+                <svg class="icon"><use href="#i-type"/></svg>
+                <span>Motion Graphics</span>
+            </div>
+            <div class="habilidade">
+                <svg class="icon"><use href="#i-play"/></svg>
+                <span>Color Grading</span>
+            </div>
+            <div class="habilidade">
+                <svg class="icon"><use href="#i-waveform"/></svg>
+                <span>Áudio &amp; SFX</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =====================================================================
+     ======================  5. VÍDEO EM DESTAQUE  =======================
+     =====================================================================
+     O vídeo de apresentação do seu trabalho (video profile), com um
+     texto ao lado. Ele tem que ser um vídeo do YouTube.
+
+     COMO TROCAR PELO SEU VÍDEO DE APRESENTAÇÃO
+     1. Suba o vídeo no YouTube. Pode ser "Não listado": só quem tem o
+        link assiste e ele não aparece nas buscas do seu canal.
+     2. Copie o link do vídeo. Ele é de um destes tipos:
+          https://www.youtube.com/watch?v=AbCdEfGhIjK
+          https://youtu.be/AbCdEfGhIjK
+        O código do vídeo é o pedaço final: AbCdEfGhIjK
+     3. Abaixo, troque o código dentro de  data-id="..."  pelo seu.
+        A capa (imagem do vídeo) aparece sozinha, não precisa de imagem.
+
+     O VÍDEO ATUAL (CboiVgNWhIw) É SÓ UM EXEMPLO PARA O LAYOUT NÃO
+     FICAR VAZIO. Troque quando tiver o seu.
+
+     OUTRAS COISAS QUE VOCÊ PODE MUDAR AQUI
+     - Textos: o título está dentro de <h2> (o <span> deixa a palavra em
+       roxo) e a frase dentro do <p> logo abaixo dele.
+     - Etiqueta pequena "Em destaque": pode trocar por "Apresentação".
+     - Botão "Ver mais trabalhos": o href="#trabalhos" leva à seção
+       MEUS PROJETOS. Troque o texto à vontade.
+     - Para tirar a seção inteira, apague de <section class="destaque"
+       até o </section> dela. Se fizer isso, apague também o link
+       "Destaque" se você o adicionar no menu um dia.
+     ===================================================================== -->
+<section class="destaque" id="destaque">
+
+    <div class="destaque-video">
+        <button class="video-capa" id="destaque-player"
+                data-tipo="youtube" data-id="DQKmADh_YYU"
+                aria-label="Reproduzir o vídeo em destaque">
+            <span class="video-play"><svg class="icon icon-cheio"><use href="#i-play-fill"/></svg></span>
+        </button>
+    </div>
+
+    <div class="destaque-texto">
+        <p class="etiqueta">Em destaque</p>
+        <h2>Edição que valoriza o seu <span>conteúdo.</span></h2>
+        <p>Do institucional ao cirúrgico, cada vídeo é pensado para transmitir confiança e clareza.</p>
+        <a href="#trabalhos" class="botao-contorno">
+            Ver mais trabalhos <svg class="icon"><use href="#i-arrow-right"/></svg>
+        </a>
+    </div>
+
+</section>
+
+
+<!-- =====================================================================
+     =========================  6. MEUS PROJETOS  ========================
+     =====================================================================
+     Os vídeos curtos (Instagram e TikTok), lado a lado, que o cliente
+     vê assim que chega aqui, e logo abaixo os vídeos longos do YouTube.
+     Cada vídeo mostra a própria capa e o botão de play, então não é
+     preciso criar imagens de capa.
+
+     COMO MUDAR O TÍTULO
+     O texto dentro de <h2> logo abaixo. O <span> deixa a palavra em roxo.
+     ===================================================================== -->
+<section class="trabalhos" id="trabalhos">
+
+    <div class="trabalhos-topo">
+        <p class="etiqueta">Trabalhos</p>
+        <h2>Alguns dos meus <span>projetos.</span></h2>
+    </div>
+
+    <!-- =================================================================
+         COMO ADICIONAR, TROCAR OU TIRAR VÍDEOS
+         =================================================================
+         Cada vídeo é um bloco <div class="cartao"> com um iframe dentro.
+
+         PARA ADICIONAR UM REEL DO INSTAGRAM
+           1. Copie um bloco <div class="cartao"> inteiro (do <div até o </div>).
+           2. Cole logo abaixo do último bloco, ainda dentro do "trilho".
+           3. No bloco novo, troque o código dentro do src. Num link como
+                https://www.instagram.com/reel/ABC123xyz/?utm_source=...
+              o código é só ABC123xyz: o que fica entre "/reel/" e a
+              barra seguinte. Tudo depois do "?" pode ser ignorado.
+           4. Troque também o title="..." (descreve o vídeo para quem
+              usa leitor de tela).
+           Para um post comum (não reel), use /p/ no lugar de /reel/.
+
+         PARA TIRAR UM VÍDEO
+           Apague o bloco <div class="cartao"> dele, do <div até o </div>.
+
+         PARA MUDAR A ORDEM
+           Recorte um bloco e cole em outra posição. O primeiro da lista
+           aparece primeiro no site.
+
+         SE O VÍDEO APARECER CORTADO OU COM ESPAÇO SOBRANDO
+           Ajuste a altura em style.css, procurando por "altura-reel".
+
+         OBSERVAÇÃO
+           O Instagram só mostra reels de contas PÚBLICAS. Se um cartão
+           aparecer vazio, confira se o reel ainda existe e se o perfil
+           é público.
+         ================================================================= -->
+
+    <!-- ===== VÍDEOS CURTOS: o título acima do carrossel (troque o texto se quiser) ===== -->
+    <h3 class="subtitulo">Vídeos curtos</h3>
+
+    <div class="carrossel">
+        <button class="seta seta-esq" id="seta-esq" aria-label="Ver anteriores">
+            <svg class="icon"><use href="#i-chevron-left"/></svg>
+        </button>
+
+        <div class="trilho" id="trilho">
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/Dcv6pblCZiR/embed" title="Reel do Instagram 1"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/DcL3g8zgJVO/embed" title="Reel do Instagram 2"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/Db-_g24EaVs/embed" title="Reel do Instagram 3"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/Dfnjs6HCo6d/embed" title="Reel do Instagram 4"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/DeISSn1CPHu/embed" title="Reel do Instagram 5"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/Dd2V_MDjph0/embed" title="Reel do Instagram 6"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/Df5ouJpOE00/embed" title="Reel do Instagram 7"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/DescS57jqEt/embed" title="Reel do Instagram 8"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/DdsEbOHFSwo/embed" title="Reel do Instagram 9"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="cartao">
+                <iframe src="https://www.instagram.com/reel/DcettSTDa0r/embed" title="Reel do Instagram 10"
+                        loading="lazy" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+
+
+        </div>
+
+        <button class="seta seta-dir" id="seta-dir" aria-label="Ver próximos">
+            <svg class="icon"><use href="#i-chevron-right"/></svg>
+        </button>
+    </div>
+
+    <!-- =================================================================
+         VÍDEOS LONGOS (YouTube)
+         =================================================================
+         Ficam abaixo do carrossel, em grade: 3 por linha no computador,
+         2 no tablet e 1 no celular. Cada vídeo mostra a capa do YouTube
+         e toca ali mesmo.
+
+         PARA ADICIONAR UM VÍDEO LONGO
+           1. Copie um bloco <div class="video-longo"> inteiro e cole
+              junto aos outros, dentro de <div class="longos-grade">.
+           2. Troque o código no src. Num link do YouTube como
+                https://www.youtube.com/watch?v=AbCdEfGhIjK
+                https://youtu.be/AbCdEfGhIjK
+              o código é o final: AbCdEfGhIjK.
+              O endereço fica assim: https://www.youtube.com/embed/AbCdEfGhIjK
+           3. Troque o title="..." (descreve o vídeo para leitores de tela).
+
+         PARA TIRAR: apague o bloco <div class="video-longo"> dele.
+         PARA MUDAR A ORDEM: recorte e cole o bloco em outra posição.
+         PARA TIRAR A SEÇÃO INTEIRA: apague de <div class="longos"> até o
+         </div> que fecha ele (logo antes do </section> desta seção).
+         ================================================================= -->
+
+    <div class="longos">
+        <h3 class="subtitulo">Vídeos longos</h3>
+
+        <div class="longos-grade">
+
+            <div class="video-longo">
+                <iframe src="https://www.youtube.com/embed/QiMG9OCru0U" title="Vídeo longo 1"
+                        loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            </div>
+
+            <div class="video-longo">
+                <iframe src="https://www.youtube.com/embed/DQKmADh_YYU" title="Vídeo longo 2"
+                        loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            </div>
+
+            <div class="video-longo">
+                <iframe src="https://www.youtube.com/embed/CboiVgNWhIw?si" title="Vídeo longo 3"
+                        loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =====================================================================
+     =============================  7. CONTATO  ==========================
+     =====================================================================
+     O botão grande no fim da página (destino do link "Contato" do menu).
+
+     COMO MUDAR
+     - Texto do botão: "Entre em contato", logo abaixo do ícone.
+     - Para onde ele leva: o href="..." da tag <a>. Hoje abre o seu
+       WhatsApp. Para um e-mail, use href="mailto:seuemail@exemplo.com".
+     ===================================================================== -->
+<section class="contato" id="contato">
+    <a href="https://wa.me/5594981182477" class="botao-contorno botao-grande" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#i-mail"/></svg>
+        Entre em contato
+        <svg class="icon"><use href="#i-arrow-right"/></svg>
+    </a>
+</section>
+
+</main>
+
+
+<!-- =====================================================================
+     =============================  8. RODAPÉ  ===========================
+     =====================================================================
+     O nome com as linhas roxas e o aviso de direitos no fim da página.
+
+     COMO MUDAR
+     - Nome: o texto dentro de <p class="rodape-logo">.
+     - Ano e aviso: o texto dentro de <p class="rodape-copia">.
+       Lembre de trocar o ano quando precisar.
+     ===================================================================== -->
+<footer class="rodape">
+    <div class="rodape-marca">
+        <span class="rodape-linha"></span>
+        <p class="rodape-logo">CROMA <span>CUT</span></p>
+        <span class="rodape-linha"></span>
+    </div>
+    <p class="rodape-copia">© 2026 Croma Cut. Todos os direitos reservados.</p>
+</footer>
+
+
+</body>
+</html>
